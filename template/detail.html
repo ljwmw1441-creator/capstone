@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }} - {{ page_data.page_title }}</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 20px;}
+        nav a { margin-right: 15px; text-decoration: none; font-weight: bold; }
+        h3 { border-bottom: 2px solid #eee; padding-bottom: 5px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('main_page') }}">메인으로 돌아가기</a>
+    </nav>
+    <hr>
+    
+    <h1>{{ page_data.page_title }}</h1>
+    
+    {% if page_name == 'subject' %}
+        <h3>제목</h3>
+        <p>{{ page_data.title }}</p>
+        <h3>요약</h3>
+        <p>{{ page_data.summary }}</p>
+
+    {% elif page_name == 'rationale' %}
+        <h3>문제 인식</h3>
+        <p>{{ page_data.problem }}</p>
+        <h3>근거 (수치/사례)</h3>
+        <p>{{ page_data.evidence }}</p>
+        <h3>기대 가치</h3>
+        <p>{{ page_data.expected_value }}</p>
+
+    {% elif page_name == 'features' %}
+        <h3>주요 기능 목록</h3>
+        <ul>
+        {% for feature in page_data.list %}
+            <li>{{ feature }}</li>
+        {% endfor %}
+        </ul>
+        
+    {% elif page_name == 'environment' %}
+        <h3>구현 환경</h3>
+        <ul>
+            <li><strong>Frontend:</strong> {{ page_data.frontend }}</li>
+            <li><strong>Backend:</strong> {{ page_data.backend }}</li>
+            <li><strong>Runtime:</strong> {{ page_data.runtime }}</li>
+            <li><strong>Deploy:</strong> {{ page_data.deploy }}</li>
+        </ul>
+
+    {% elif page_name == 'team' %}
+        <h3>팀 구성 및 역할</h3>
+        {% for member in page_data.members %}
+            <p><strong>{{ member.name }}</strong> — {{ member.role }}</p>
+        {% endfor %}
+
+    {% else %}
+        <p>상세 내용이 정의되지 않았습니다.</p>
+    {% endif %}
+</body>
+</html>
